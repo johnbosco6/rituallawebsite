@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl"
 import { motion } from "framer-motion"
 import { User, Bell, Lock, Globe, Moon, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Switch } from "@/components/ui/switch" // Assuming we have this or I'll mock it
+
 import { useState } from "react"
 
 // Mock Switch component if not available
