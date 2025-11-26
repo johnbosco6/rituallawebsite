@@ -1,0 +1,206 @@
+{
+    "HomePage": {
+        "title": "Réservez des services locaux",
+        "subtitle": "Découvrez et réservez des professionnels de la beauté et du bien-être près de chez vous",
+        "searchPlaceholder": "Tous les soins et lieux",
+        "locationPlaceholder": "Position actuelle",
+        "searchButton": "Rechercher"
+    },
+    "Navigation": {
+        "forBusiness": "Pour les Pros",
+        "downloadApp": "Télécharger l'App",
+        "menu": "Menu",
+        "login": "Connexion",
+        "signup": "S'inscrire",
+        "listBusiness": "Ajouter votre entreprise",
+        "help": "Centre d'Aide",
+        "bookings": "Mes Réservations",
+        "settings": "Paramètres",
+        "giftCards": "Cartes Cadeaux",
+        "paymentMethods": "Moyens de Paiement"
+    },
+    "Footer": {
+        "countries": "Pays",
+        "legal": "Légal",
+        "subscription": "Rejoignez Ritualla pour seulement 39.99 USD/mois.",
+        "description": "La plateforme leader mondiale pour réserver des services de beauté et bien-être. Approuvée par des millions d'utilisateurs en Pologne, France et aux États-Unis.",
+        "services": "Services Populaires",
+        "forProfessionals": "Pour les Professionnels",
+        "company": "Entreprise",
+        "support": "Support",
+        "contact": "Nous Contacter",
+        "phone": "Téléphone",
+        "email": "Email",
+        "address": "Adresse",
+        "allRightsReserved": "Tous droits réservés."
+    },
+    "Hero": {
+        "searchLabel": "Que cherchez-vous ?",
+        "locationLabel": "Où ?",
+        "popular": "Recherches populaires",
+        "nearMe": "Près de moi",
+        "detectLocation": "Détecter ma position"
+    },
+    "Services": {
+        "haircut": "Coupe de Cheveux",
+        "hairColor": "Coloration",
+        "nails": "Ongles",
+        "manicure": "Manucure",
+        "pedicure": "Pédicure",
+        "massage": "Massage",
+        "facial": "Soin du Visage",
+        "makeup": "Maquillage",
+        "waxing": "Épilation",
+        "barber": "Barbier",
+        "spa": "Spa",
+        "brows": "Sourcils et Cils",
+        "tanning": "Bronzage",
+        "tattoo": "Tatouage et Piercing"
+    },
+    "BookingShowcase": {
+        "title": "Réservez un Service",
+        "subtitle": "En Temps Réel",
+        "description": "Choisissez votre service, trouvez un salon à proximité et réservez instantanément. Aucun compte requis !",
+        "bookNow": "Réserver Maintenant",
+        "instantConfirmation": "Confirmation Instantanée",
+        "noAccountRequired": "Sans Compte",
+        "freeCancellation": "Annulation Gratuite",
+        "modalTitle": "Réservez Votre Rendez-vous",
+        "yourInformation": "Vos Informations",
+        "yourName": "Votre Nom",
+        "emailOptional": "Email (optionnel)",
+        "chooseService": "Choisir un Service",
+        "salonNearby": "Salon à Proximité",
+        "availableTimes": "Horaires Disponibles",
+        "confirmBooking": "Confirmer la Réservation",
+        "bookingConfirmed": "✓ Réservation Confirmée !",
+        "bookingAsGuest": "Réservation en tant qu'invité • Annulation gratuite jusqu'à 24 heures"
+    },
+    "Features": {
+        "title": "Réservation Simplifiée",
+        "subtitle": "Tout ce dont vous avez besoin pour gérer vos rendez-vous beauté et bien-être",
+        "easyBooking": "Réservation Facile",
+        "easyBookingDesc": "Trouvez et réservez des rendez-vous avec les meilleurs professionnels en quelques clics.",
+        "realTimeAvailability": "Disponibilité en Temps Réel",
+        "realTimeAvailabilityDesc": "Consultez la disponibilité en direct. Réservez instantanément et recevez une confirmation immédiate.",
+        "verifiedProfessionals": "Professionnels Vérifiés",
+        "verifiedProfessionalsDesc": "Tous les prestataires sont vérifiés et notés par de vrais clients pour votre tranquillité d'esprit.",
+        "mobileReady": "Version Mobile",
+        "mobileReadyDesc": "Réservez en déplacement avec notre plateforme responsive. Fonctionne parfaitement sur tous les appareils.",
+        "securePayments": "Paiements Sécurisés",
+        "securePaymentsDesc": "Vos informations de paiement sont cryptées et sécurisées. Plusieurs options de paiement disponibles.",
+        "247Support": "Support 24/7",
+        "247SupportDesc": "Notre équipe de support est toujours là pour vous aider avec vos questions et préoccupations."
+    },
+    "Categories": {
+        "title": "Parcourir par Catégorie",
+        "subtitle": "Explorez notre gamme complète de services beauté et bien-être",
+        "viewAll": "Voir Tout",
+        "services": "services"
+    },
+    "Recommended": {
+        "title": "Recommandés Près de Vous",
+        "titleLive": "En Direct",
+        "locating": "Localisation des meilleurs salons...",
+        "showingVenues": "Affichage des lieux les mieux notés à",
+        "yourArea": "votre région",
+        "discoverVenues": "Découvrez des lieux populaires dans le monde entier",
+        "updateLocation": "Actualiser la Position",
+        "viewAll": "Voir tout →",
+        "topRated": "Mieux Notés"
+    },
+    "ProfessionalPricing": {
+        "title": "Développez Votre Activité avec Ritualla",
+        "subtitle": "Rejoignez des milliers de professionnels beauté et bien-être",
+        "monthlyPrice": "39.99 USD",
+        "perMonth": "/mois",
+        "freeTrialBadge": "1 Mois Gratuit",
+        "startFreeTrial": "Commencer l'Essai Gratuit",
+        "unlimitedBookings": "Réservations Illimitées",
+        "unlimitedBookingsDesc": "Acceptez des rendez-vous illimités sans frais de réservation",
+        "clientManagement": "Gestion des Clients",
+        "clientManagementDesc": "Gérez vos clients et leurs préférences sans effort",
+        "marketingTools": "Outils Marketing",
+        "marketingToolsDesc": "Promouvez vos services avec des fonctionnalités marketing intégrées",
+        "analytics": "Analyses et Statistiques",
+        "analyticsDesc": "Suivez vos performances avec des analyses détaillées",
+        "onlinePayments": "Paiements en Ligne",
+        "onlinePaymentsDesc": "Acceptez des paiements sécurisés directement via la plateforme",
+        "support": "Support Prioritaire",
+        "supportDesc": "Bénéficiez d'un support dédié quand vous en avez besoin",
+        "trustedBy": "Approuvé par les professionnels",
+        "activeProfessionals": "Professionnels Actifs",
+        "monthlyBookings": "Réservations Mensuelles",
+        "customerSatisfaction": "Satisfaction Client",
+        "noCommitment": "Sans engagement • Annulez à tout moment"
+    },
+    "Testimonials": {
+        "title": "Ce Que Disent Nos Clients",
+        "subtitle": "Rejoignez des milliers de clients satisfaits qui font confiance à Ritualla"
+    },
+    "Statistics": {
+        "title": "Ritualla en Chiffres",
+        "professionals": "Professionnels",
+        "bookings": "Réservations",
+        "cities": "Villes",
+        "satisfaction": "Satisfaction"
+    },
+    "BeautyShowcase": {
+        "title": "Votre Voyage Beauté & Bien-être Commence Ici",
+        "subtitle": "Découvrez les professionnels les mieux notés près de chez vous",
+        "professionals": "Professionnels",
+        "monthlyBookings": "Réservations Mensuelles",
+        "satisfaction": "Satisfaction",
+        "exploreServices": "Explorer les Services"
+    },
+    "PaymentMethods": {
+        "title": "Moyens de Paiement",
+        "subtitle": "Gérez vos options de paiement en toute sécurité",
+        "addNew": "Ajouter une Carte",
+        "savedCards": "Cartes Enregistrées",
+        "secure": "Paiement 100% Sécurisé",
+        "noCards": "Aucune carte enregistrée.",
+        "expires": "Expire le"
+    },
+    "Settings": {
+        "title": "Paramètres",
+        "subtitle": "Gérez vos préférences et votre compte",
+        "profile": "Informations du Profil",
+        "notifications": "Notifications",
+        "privacy": "Confidentialité et Sécurité",
+        "language": "Langue et Région",
+        "theme": "Apparence",
+        "save": "Enregistrer les Modifications"
+    },
+    "GiftCards": {
+        "title": "Cartes Cadeaux",
+        "subtitle": "Offrez le cadeau du bien-être",
+        "buy": "Acheter une Carte Cadeau",
+        "redeem": "Utiliser un Code",
+        "balance": "Votre Solde",
+        "history": "Historique des Transactions",
+        "send": "Envoyer à un Ami"
+    },
+    "Business": {
+        "title": "Développez Votre Activité",
+        "subtitle": "Rejoignez des milliers de professionnels sur Ritualla",
+        "features": {
+            "exposure": "Plus de visibilité",
+            "booking": "Réservation en Ligne 24/7",
+            "payments": "Paiements Sécurisés",
+            "marketing": "Outils Marketing"
+        },
+        "cta": "Ajouter Votre Entreprise",
+        "pricing": "Voir les Tarifs"
+    },
+    "Bookings": {
+        "title": "Mes Réservations",
+        "subtitle": "Gérez vos rendez-vous à venir et passés",
+        "upcoming": "À Venir",
+        "past": "Passés",
+        "cancel": "Annuler la Réservation",
+        "reschedule": "Reporter",
+        "noBookings": "Aucune réservation à venir.",
+        "bookNew": "Réserver un Nouveau Rendez-vous"
+    }
+}

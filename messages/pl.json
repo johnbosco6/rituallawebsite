@@ -1,0 +1,206 @@
+{
+    "HomePage": {
+        "title": "Zarezerwuj lokalne usługi beauty",
+        "subtitle": "Odkryj i zarezerwuj profesjonalistów beauty i wellness w Twojej okolicy",
+        "searchPlaceholder": "Wszystkie zabiegi i miejsca",
+        "locationPlaceholder": "Obecna lokalizacja",
+        "searchButton": "Szukaj"
+    },
+    "Navigation": {
+        "forBusiness": "Dla Biznesu",
+        "downloadApp": "Pobierz aplikację",
+        "menu": "Menu",
+        "login": "Zaloguj się",
+        "signup": "Zarejestruj się",
+        "listBusiness": "Dodaj swój biznes",
+        "help": "Centrum Pomocy",
+        "bookings": "Moje Rezerwacje",
+        "settings": "Ustawienia",
+        "giftCards": "Karty Podarunkowe",
+        "paymentMethods": "Metody Płatności"
+    },
+    "Footer": {
+        "countries": "Kraje",
+        "legal": "Prawne",
+        "subscription": "Dołącz do Ritualla za jedyne 39.99 USD/miesiąc.",
+        "description": "Wiodąca na świecie platforma do rezerwacji usług beauty i wellness. Zaufało nam miliony użytkowników w Polsce, Francji i USA.",
+        "services": "Popularne Usługi",
+        "forProfessionals": "Dla Profesjonalistów",
+        "company": "Firma",
+        "support": "Wsparcie",
+        "contact": "Kontakt",
+        "phone": "Telefon",
+        "email": "Email",
+        "address": "Adres",
+        "allRightsReserved": "Wszelkie prawa zastrzeżone."
+    },
+    "Hero": {
+        "searchLabel": "Czego szukasz?",
+        "locationLabel": "Gdzie?",
+        "popular": "Popularne wyszukiwania",
+        "nearMe": "Blisko mnie",
+        "detectLocation": "Wykryj moją lokalizację"
+    },
+    "Services": {
+        "haircut": "Strzyżenie",
+        "hairColor": "Koloryzacja",
+        "nails": "Paznokcie",
+        "manicure": "Manicure",
+        "pedicure": "Pedicure",
+        "massage": "Masaż",
+        "facial": "Zabiegi na twarz",
+        "makeup": "Makijaż",
+        "waxing": "Depilacja",
+        "barber": "Barber",
+        "spa": "Spa",
+        "brows": "Brwi i Rzęsy",
+        "tanning": "Opalanie",
+        "tattoo": "Tatuaż i Piercing"
+    },
+    "BookingShowcase": {
+        "title": "Zarezerwuj Usługę",
+        "subtitle": "W Czasie Rzeczywistym",
+        "description": "Wybierz usługę, znajdź salon w pobliżu i zarezerwuj natychmiast. Nie potrzebujesz konta!",
+        "bookNow": "Zarezerwuj Teraz",
+        "instantConfirmation": "Natychmiastowe Potwierdzenie",
+        "noAccountRequired": "Bez Konta",
+        "freeCancellation": "Darmowa Anulacja",
+        "modalTitle": "Zarezerwuj Wizytę",
+        "yourInformation": "Twoje Dane",
+        "yourName": "Twoje Imię",
+        "emailOptional": "Email (opcjonalnie)",
+        "chooseService": "Wybierz Usługę",
+        "salonNearby": "Salon w Pobliżu",
+        "availableTimes": "Dostępne Godziny",
+        "confirmBooking": "Potwierdź Rezerwację",
+        "bookingConfirmed": "✓ Rezerwacja Potwierdzona!",
+        "bookingAsGuest": "Rezerwacja jako gość • Darmowa anulacja do 24 godzin"
+    },
+    "Features": {
+        "title": "Rezerwacja Prosto i Łatwo",
+        "subtitle": "Wszystko czego potrzebujesz do zarządzania wizytami beauty i wellness",
+        "easyBooking": "Łatwa Rezerwacja",
+        "easyBookingDesc": "Znajdź i zarezerwuj wizyty u najlepszych profesjonalistów w kilka kliknięć.",
+        "realTimeAvailability": "Dostępność na Żywo",
+        "realTimeAvailabilityDesc": "Zobacz dostępność na żywo. Rezerwuj natychmiast i otrzymuj potwierdzenie.",
+        "verifiedProfessionals": "Zweryfikowani Profesjonaliści",
+        "verifiedProfessionalsDesc": "Wszyscy usługodawcy są zweryfikowani i oceniani przez prawdziwych klientów.",
+        "mobileReady": "Mobilna Wersja",
+        "mobileReadyDesc": "Rezerwuj w podróży dzięki responsywnej platformie. Działa na każdym urządzeniu.",
+        "securePayments": "Bezpieczne Płatności",
+        "securePaymentsDesc": "Twoje dane płatnicze są szyfrowane i bezpieczne. Wiele opcji płatności.",
+        "247Support": "Wsparcie 24/7",
+        "247SupportDesc": "Nasz zespół wsparcia jest zawsze gotowy pomóc z pytaniami i problemami."
+    },
+    "Categories": {
+        "title": "Przeglądaj według Kategorii",
+        "subtitle": "Odkryj naszą kompleksową gamę usług beauty i wellness",
+        "viewAll": "Zobacz Wszystkie",
+        "services": "usługi"
+    },
+    "Recommended": {
+        "title": "Polecane w Twojej Okolicy",
+        "titleLive": "Na Żywo",
+        "locating": "Lokalizowanie najlepszych salonów...",
+        "showingVenues": "Pokazujemy najlepiej oceniane miejsca w",
+        "yourArea": "Twojej okolicy",
+        "discoverVenues": "Odkryj popularne miejsca na całym świecie",
+        "updateLocation": "Aktualizuj Lokalizację",
+        "viewAll": "Zobacz wszystkie →",
+        "topRated": "Najwyżej Oceniane"
+    },
+    "ProfessionalPricing": {
+        "title": "Rozwijaj Swój Biznes z Ritualla",
+        "subtitle": "Dołącz do tysięcy profesjonalistów beauty i wellness",
+        "monthlyPrice": "39.99 USD",
+        "perMonth": "/miesiąc",
+        "freeTrialBadge": "1 Miesiąc Gratis",
+        "startFreeTrial": "Rozpocznij Darmowy Period",
+        "unlimitedBookings": "Nielimitowane Rezerwacje",
+        "unlimitedBookingsDesc": "Przyjmuj nielimitowane wizyty bez opłat za rezerwację",
+        "clientManagement": "Zarządzanie Klientami",
+        "clientManagementDesc": "Zarządzaj klientami i ich preferencjami bez wysiłku",
+        "marketingTools": "Narzędzia Marketingowe",
+        "marketingToolsDesc": "Promuj swoje usługi dzięki wbudowanym funkcjom marketingowym",
+        "analytics": "Analityka i Statystyki",
+        "analyticsDesc": "Śledź swoje wyniki dzięki szczegółowej analityce",
+        "onlinePayments": "Płatności Online",
+        "onlinePaymentsDesc": "Przyjmuj bezpieczne płatności bezpośrednio przez platformę",
+        "support": "Priorytetowe Wsparcie",
+        "supportDesc": "Otrzymaj dedykowane wsparcie kiedy tylko potrzebujesz",
+        "trustedBy": "Zaufali nam profesjonaliści",
+        "activeProfessionals": "Aktywnych Profesjonalistów",
+        "monthlyBookings": "Miesięcznych Rezerwacji",
+        "customerSatisfaction": "Zadowolenie Klientów",
+        "noCommitment": "Bez zobowiązań • Anuluj w dowolnym momencie"
+    },
+    "Testimonials": {
+        "title": "Co Mówią Nasi Klienci",
+        "subtitle": "Dołącz do tysięcy zadowolonych klientów, którzy ufają Ritualla"
+    },
+    "Statistics": {
+        "title": "Ritualla w Liczbach",
+        "professionals": "Profesjonalistów",
+        "bookings": "Rezerwacji",
+        "cities": "Miast",
+        "satisfaction": "Zadowolenie"
+    },
+    "BeautyShowcase": {
+        "title": "Twoja Podróż Beauty & Wellness Zaczyna Się Tutaj",
+        "subtitle": "Odkryj najlepiej ocenianych profesjonalistów w Twojej okolicy",
+        "professionals": "Profesjonalistów",
+        "monthlyBookings": "Miesięcznych Rezerwacji",
+        "satisfaction": "Zadowolenie",
+        "exploreServices": "Odkryj Usługi"
+    },
+    "PaymentMethods": {
+        "title": "Metody Płatności",
+        "subtitle": "Zarządzaj bezpiecznie swoimi płatnościami",
+        "addNew": "Dodaj Nową Kartę",
+        "savedCards": "Zapisane Karty",
+        "secure": "100% Bezpieczne Płatności",
+        "noCards": "Brak zapisanych kart.",
+        "expires": "Wygasa"
+    },
+    "Settings": {
+        "title": "Ustawienia",
+        "subtitle": "Zarządzaj preferencjami i kontem",
+        "profile": "Informacje o Profilu",
+        "notifications": "Powiadomienia",
+        "privacy": "Prywatność i Bezpieczeństwo",
+        "language": "Język i Region",
+        "theme": "Wygląd",
+        "save": "Zapisz Zmiany"
+    },
+    "GiftCards": {
+        "title": "Karty Podarunkowe",
+        "subtitle": "Podaruj bliskim chwilę relaksu",
+        "buy": "Kup Kartę Podarunkową",
+        "redeem": "Zrealizuj Kod",
+        "balance": "Twoje Saldo",
+        "history": "Historia Transakcji",
+        "send": "Wyślij Znajomemu"
+    },
+    "Business": {
+        "title": "Rozwijaj Swój Biznes",
+        "subtitle": "Dołącz do tysięcy profesjonalistów na Ritualla",
+        "features": {
+            "exposure": "Zdobądź większy zasięg",
+            "booking": "Rezerwacje Online 24/7",
+            "payments": "Bezpieczne Płatności",
+            "marketing": "Narzędzia Marketingowe"
+        },
+        "cta": "Dodaj Swój Biznes",
+        "pricing": "Zobacz Cennik"
+    },
+    "Bookings": {
+        "title": "Moje Rezerwacje",
+        "subtitle": "Zarządzaj nadchodzącymi i przeszłymi wizytami",
+        "upcoming": "Nadchodzące",
+        "past": "Historia",
+        "cancel": "Anuluj Rezerwację",
+        "reschedule": "Zmień Termin",
+        "noBookings": "Brak nadchodzących rezerwacji.",
+        "bookNew": "Zarezerwuj Nową Wizytę"
+    }
+}
