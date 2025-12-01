@@ -1,12 +1,123 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Search, Briefcase, TrendingUp, Users } from "lucide-react"
+import { Search, Briefcase, TrendingUp, Users, ChevronDown, User, Building2 } from "lucide-react"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { useState } from "react"
+
+// Professions organized by category
+const professionsData = {
+    individual: [
+        "Acne Specialist",
+        "Acupuncturist",
+        "Airbrush Makeup Artist",
+        "Anti-Aging Specialist",
+        "Aromatherapist",
+        "Ayurvedic Practitioner",
+        "Balayage Specialist",
+        "Barber",
+        "Beauty Consultant",
+        "Body Scrub Specialist",
+        "Body Wrap Specialist",
+        "Braiding Specialist",
+        "Bridal Makeup Artist",
+        "Brow Specialist",
+        "Chemical Peel Specialist",
+        "Chiropractor",
+        "Color Analyst",
+        "Cosmetologist",
+        "CrossFit Trainer",
+        "Crystal Healer",
+        "Cupping Therapist",
+        "Deep Tissue Massage Therapist",
+        "Dermatologist",
+        "Electrolysis Specialist",
+        "Energy Healer",
+        "Esthetician",
+        "Facialist",
+        "Fitness Coach",
+        "Gel Nail Specialist",
+        "Hair Colorist",
+        "Hair Extension Specialist",
+        "Hair Stylist",
+        "Herbalist",
+        "Hot Stone Massage Therapist",
+        "Hydrotherapy Specialist",
+        "Image Consultant",
+        "Keratin Treatment Specialist",
+        "Lash Technician",
+        "Laser Hair Removal Technician",
+        "Life Coach",
+        "Makeup Artist",
+        "Manicurist",
+        "Massage Therapist",
+        "Meditation Instructor",
+        "Microblading Artist",
+        "Microdermabrasion Specialist",
+        "Mobile Beauty Therapist",
+        "Nail Artist",
+        "Nail Technician",
+        "Naturopath",
+        "Nutrition Coach",
+        "Pedicurist",
+        "Permanent Makeup Artist",
+        "Personal Trainer",
+        "Pilates Instructor",
+        "Prenatal Massage Therapist",
+        "Reflexologist",
+        "Reiki Practitioner",
+        "Sauna Specialist",
+        "Shiatsu Practitioner",
+        "Skin Care Specialist",
+        "Sound Healer",
+        "Spa Therapist",
+        "Special Effects Makeup Artist",
+        "Sports Massage Therapist",
+        "Strength & Conditioning Coach",
+        "Sugaring Specialist",
+        "Thai Massage Therapist",
+        "Threading Specialist",
+        "Trichologist",
+        "Waxing Specialist",
+        "Wellness Coach",
+        "Yoga Instructor",
+        "Zumba Instructor"
+    ],
+    business: [
+        "Acrylic Nail Salon Owner",
+        "Beauty Salon Manager",
+        "Beauty Salon Owner",
+        "Day Spa Owner",
+        "Fitness Center Owner",
+        "Gym Owner",
+        "Hair Salon Owner",
+        "Massage Clinic Owner",
+        "Med Spa Owner",
+        "Nail Salon Owner",
+        "Pilates Studio Owner",
+        "Salon & Spa Owner",
+        "Tanning Salon Owner",
+        "Wellness Center Owner",
+        "Yoga Studio Owner"
+    ]
+}
 
 export function BeautyShowcase() {
+    const [searchTerm, setSearchTerm] = useState("")
+    const [selectedProfession, setSelectedProfession] = useState("")
+    const [isDropdownOpen, setIsDropdownOpen] = useState(false)
+    const [activeCategory, setActiveCategory] = useState<'individual' | 'business'>('individual')
+
+    // Get professions based on active category
+    const currentProfessions = professionsData[activeCategory]
+
+    // Filter professions based on search term
+    const filteredProfessions = currentProfessions.filter(profession =>
+        profession.toLowerCase().includes(searchTerm.toLowerCase())
+    )
+
     return (
         <section className="relative py-20 overflow-hidden bg-gradient-to-br from-brand-dark via-brand-red to-brand-dark">
             <div className="container px-4 md:px-6">
@@ -51,7 +162,7 @@ export function BeautyShowcase() {
                         </div>
 
                         <div className="flex flex-wrap gap-3">
-                            {["Hair Stylist", "Massage Therapist", "Personal Trainer", "Nail Technician", "Makeup Artist", "Spa Specialist"].map((profession, index) => (
+                            {["Hair Stylist", "Massage Therapist", "Personal Trainer", "Nail Technician", "Makeup Artist", "Spa Therapist"].map((profession, index) => (
                                 <motion.div
                                     key={profession}
                                     initial={{ opacity: 0, scale: 0.8 }}
@@ -66,7 +177,7 @@ export function BeautyShowcase() {
                         </div>
                     </motion.div>
 
-                    {/* Right Image with Search Overlay */}
+                    {/* Right Image with Enhanced Search Overlay */}
                     <motion.div
                         initial={{ opacity: 0, x: 30 }}
                         whileInView={{ opacity: 1, x: 0 }}
@@ -86,7 +197,7 @@ export function BeautyShowcase() {
                             {/* Gradient Overlay */}
                             <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/40 to-transparent"></div>
 
-                            {/* Search Bar Overlay */}
+                            {/* Enhanced Search Bar Overlay with Category Tabs */}
                             <div className="absolute top-8 left-6 right-6">
                                 <motion.div
                                     initial={{ opacity: 0, y: -20 }}
@@ -98,19 +209,108 @@ export function BeautyShowcase() {
                                     <div className="text-sm font-semibold text-brand-dark mb-3">
                                         Join as a Service Provider
                                     </div>
-                                    <div className="flex gap-2">
-                                        <div className="flex-1 relative">
-                                            <Briefcase className="absolute left-3 top-3 h-5 w-5 text-brand-red" />
-                                            <Input
-                                                placeholder="Your profession (e.g., Hair Stylist)"
-                                                className="pl-10 h-11 border-2 border-gray-200 focus:border-brand-pink rounded-xl"
-                                            />
-                                        </div>
+
+                                    {/* Category Tabs */}
+                                    <div className="flex gap-2 mb-3">
+                                        <button
+                                            onClick={() => {
+                                                setActiveCategory('individual')
+                                                setSearchTerm("")
+                                                setSelectedProfession("")
+                                            }}
+                                            className={`flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-all ${activeCategory === 'individual'
+                                                    ? 'bg-gradient-to-r from-brand-dark to-brand-red text-white shadow-md'
+                                                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                                                }`}
+                                        >
+                                            <User className="h-4 w-4" />
+                                            Individual
+                                        </button>
+                                        <button
+                                            onClick={() => {
+                                                setActiveCategory('business')
+                                                setSearchTerm("")
+                                                setSelectedProfession("")
+                                            }}
+                                            className={`flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-all ${activeCategory === 'business'
+                                                    ? 'bg-gradient-to-r from-brand-dark to-brand-red text-white shadow-md'
+                                                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                                                }`}
+                                        >
+                                            <Building2 className="h-4 w-4" />
+                                            Business Owner
+                                        </button>
                                     </div>
-                                    <Button className="w-full mt-3 h-11 bg-gradient-to-r from-brand-dark to-brand-red hover:from-brand-red hover:to-brand-dark text-white font-semibold rounded-xl">
+
+                                    {/* Profession Selector with Search */}
+                                    <div className="relative">
+                                        <div className="flex gap-2 mb-2">
+                                            <div className="flex-1 relative">
+                                                <Briefcase className="absolute left-3 top-3 h-5 w-5 text-brand-red z-10" />
+                                                <Input
+                                                    placeholder={`Search ${activeCategory === 'individual' ? 'profession' : 'business type'}...`}
+                                                    value={searchTerm || selectedProfession}
+                                                    onChange={(e) => {
+                                                        setSearchTerm(e.target.value)
+                                                        setSelectedProfession("")
+                                                        setIsDropdownOpen(true)
+                                                    }}
+                                                    onFocus={() => setIsDropdownOpen(true)}
+                                                    className="pl-10 pr-10 h-11 border-2 border-gray-200 focus:border-brand-pink rounded-xl"
+                                                />
+                                                <button
+                                                    onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                                                    className="absolute right-3 top-3 text-gray-400 hover:text-brand-red transition-colors"
+                                                >
+                                                    <ChevronDown className={`h-5 w-5 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        {/* Dropdown Menu */}
+                                        {isDropdownOpen && (
+                                            <div className="absolute z-50 w-full mt-1 bg-white rounded-xl shadow-2xl border border-gray-200 max-h-64 overflow-y-auto">
+                                                {filteredProfessions.length > 0 ? (
+                                                    <div className="py-2">
+                                                        <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">
+                                                            {activeCategory === 'individual' ? 'Individual Professionals' : 'Business Owners'} ({filteredProfessions.length})
+                                                        </div>
+                                                        {filteredProfessions.map((profession) => (
+                                                            <button
+                                                                key={profession}
+                                                                onClick={() => {
+                                                                    setSelectedProfession(profession)
+                                                                    setSearchTerm("")
+                                                                    setIsDropdownOpen(false)
+                                                                }}
+                                                                className="w-full px-4 py-2.5 text-left text-sm hover:bg-brand-pink/10 transition-colors text-gray-700 hover:text-brand-dark font-medium"
+                                                            >
+                                                                {profession}
+                                                            </button>
+                                                        ))}
+                                                    </div>
+                                                ) : (
+                                                    <div className="px-4 py-8 text-center text-gray-500 text-sm">
+                                                        No {activeCategory === 'individual' ? 'professions' : 'business types'} found. Try a different search term.
+                                                    </div>
+                                                )}
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    <Button
+                                        onClick={() => setIsDropdownOpen(false)}
+                                        className="w-full mt-3 h-11 bg-gradient-to-r from-brand-dark to-brand-red hover:from-brand-red hover:to-brand-dark text-white font-semibold rounded-xl"
+                                    >
                                         <Search className="mr-2 h-5 w-5" />
                                         Get Started
                                     </Button>
+
+                                    {selectedProfession && (
+                                        <div className="mt-2 text-xs text-brand-dark/70">
+                                            Selected: <span className="font-semibold text-brand-red">{selectedProfession}</span>
+                                        </div>
+                                    )}
                                 </motion.div>
                             </div>
 

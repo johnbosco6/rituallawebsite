@@ -1,19 +1,16 @@
 "use client"
 
-import { useTranslations } from "next-intl"
 import { motion } from "framer-motion"
 import { TrendingUp, Calendar, DollarSign, Megaphone, CheckCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
 
 export default function BusinessPage() {
-    const t = useTranslations('Business')
-
     const features = [
-        { icon: TrendingUp, key: "exposure", color: "text-blue-500", bg: "bg-blue-50" },
-        { icon: Calendar, key: "booking", color: "text-purple-500", bg: "bg-purple-50" },
-        { icon: DollarSign, key: "payments", color: "text-green-500", bg: "bg-green-50" },
-        { icon: Megaphone, key: "marketing", color: "text-orange-500", bg: "bg-orange-50" }
+        { icon: TrendingUp, title: "More Exposure", key: "exposure", color: "text-blue-500", bg: "bg-blue-50" },
+        { icon: Calendar, title: "Easy Booking", key: "booking", color: "text-purple-500", bg: "bg-purple-50" },
+        { icon: DollarSign, title: "Fast Payments", key: "payments", color: "text-green-500", bg: "bg-green-50" },
+        { icon: Megaphone, title: "Marketing Tools", key: "marketing", color: "text-orange-500", bg: "bg-orange-50" }
     ]
 
     return (
@@ -29,17 +26,17 @@ export default function BusinessPage() {
                             className="space-y-6"
                         >
                             <h1 className="text-5xl md:text-6xl font-serif font-bold text-brand-dark leading-tight">
-                                {t('title')}
+                                Grow Your Business with Ritualla
                             </h1>
                             <p className="text-xl text-gray-600">
-                                {t('subtitle')}
+                                Join thousands of beauty and wellness professionals who trust Ritualla to manage their bookings, payments, and grow their client base.
                             </p>
                             <div className="flex flex-col sm:flex-row gap-4 pt-4">
                                 <Button className="h-14 px-8 bg-brand-red hover:bg-brand-dark text-white text-lg font-bold rounded-xl shadow-xl">
-                                    {t('cta')}
+                                    Get Started
                                 </Button>
                                 <Button variant="outline" className="h-14 px-8 border-2 border-brand-dark text-brand-dark font-bold rounded-xl hover:bg-brand-dark hover:text-white">
-                                    {t('pricing')}
+                                    View Pricing
                                 </Button>
                             </div>
                         </motion.div>
@@ -81,10 +78,10 @@ export default function BusinessPage() {
                                     <feature.icon className={`h-7 w-7 ${feature.color}`} />
                                 </div>
                                 <h3 className="text-xl font-bold text-brand-dark mb-3">
-                                    {t(`features.${feature.key}`)}
+                                    {feature.title}
                                 </h3>
                                 <p className="text-gray-500 text-sm leading-relaxed">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor.
+                                    Powerful tools to help you manage and grow your business efficiently.
                                 </p>
                             </motion.div>
                         ))}

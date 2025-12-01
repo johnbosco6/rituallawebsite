@@ -5,29 +5,29 @@ import { MapPin, Globe } from "lucide-react"
 import Image from "next/image"
 import { useState } from "react"
 
-const locations = [
-    {
-        country: "Poland",
-        cities: ["Warsaw", "Krakow", "Gdansk", "Wroclaw"],
-        mapImage: "/map-poland.png",
-        color: "from-brand-pink to-brand-dark"
-    },
-    {
-        country: "France",
-        cities: ["Paris", "Lyon", "Marseille", "Nice"],
-        mapImage: "/map-france.png",
-        color: "from-brand-red to-brand-dark"
-    },
-    {
-        country: "USA",
-        cities: ["New York", "Los Angeles", "Chicago", "Miami"],
-        mapImage: null, // Will use CSS gradient
-        color: "from-brand-pink to-brand-red"
-    }
-]
-
 export function LocationsMap() {
     const [activeCountry, setActiveCountry] = useState(0)
+
+    const locations = [
+        {
+            country: "Poland",
+            cities: ["Warsaw", "Krakow", "Gdansk", "Wroclaw"],
+            mapImage: "/map-poland.png",
+            color: "from-brand-pink to-brand-dark"
+        },
+        {
+            country: "France",
+            cities: ["Paris", "Lyon", "Marseille", "Nice"],
+            mapImage: "/map-france.png",
+            color: "from-brand-red to-brand-dark"
+        },
+        {
+            country: "USA",
+            cities: ["New York", "Los Angeles", "Chicago", "Miami"],
+            mapImage: null, // Will use CSS gradient
+            color: "from-brand-pink to-brand-red"
+        }
+    ]
 
     return (
         <section className="py-20 bg-gradient-to-b from-white to-brand-pink/10">
@@ -46,8 +46,7 @@ export function LocationsMap() {
                         Available in 3 Countries
                     </h2>
                     <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                        Book beauty and wellness services across Poland, France, and the USA.
-                        We're expanding to bring you the best professionals wherever you are.
+                        Book beauty and wellness services across Poland, France, and the USA. We're expanding to bring you the best professionals wherever you are.
                     </p>
                 </div>
 
@@ -61,8 +60,8 @@ export function LocationsMap() {
                             viewport={{ once: true }}
                             onClick={() => setActiveCountry(index)}
                             className={`p-6 rounded-xl transition-all ${activeCountry === index
-                                    ? 'bg-gradient-to-br from-brand-dark to-brand-red text-white shadow-2xl scale-105'
-                                    : 'bg-white text-brand-dark hover:shadow-lg'
+                                ? 'bg-gradient-to-br from-brand-dark to-brand-red text-white shadow-2xl scale-105'
+                                : 'bg-white text-brand-dark hover:shadow-lg'
                                 }`}
                         >
                             <div className="flex items-center justify-between mb-4">
@@ -74,8 +73,8 @@ export function LocationsMap() {
                                     <span
                                         key={city}
                                         className={`px-3 py-1 rounded-full text-sm ${activeCountry === index
-                                                ? 'bg-white/20 text-white'
-                                                : 'bg-brand-pink/20 text-brand-dark'
+                                            ? 'bg-white/20 text-white'
+                                            : 'bg-brand-pink/20 text-brand-dark'
                                             }`}
                                     >
                                         {city}

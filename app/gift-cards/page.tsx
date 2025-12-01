@@ -1,14 +1,11 @@
 "use client"
 
-import { useTranslations } from "next-intl"
 import { motion } from "framer-motion"
 import { Gift, CreditCard, Send, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
 export default function GiftCardsPage() {
-    const t = useTranslations('GiftCards')
-
     return (
         <div className="min-h-screen bg-gray-50 pt-24 pb-12">
             <div className="container px-4 md:px-6 max-w-5xl mx-auto">
@@ -20,10 +17,10 @@ export default function GiftCardsPage() {
                     {/* Header */}
                     <div className="text-center space-y-4">
                         <h1 className="text-4xl md:text-5xl font-serif font-bold text-brand-dark">
-                            {t('title')}
+                            Gift Cards
                         </h1>
                         <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                            {t('subtitle')}
+                            Give the gift of beauty and wellness. Perfect for any occasion.
                         </p>
                     </div>
 
@@ -42,7 +39,7 @@ export default function GiftCardsPage() {
                                     <Gift className="h-8 w-8" />
                                 </div>
 
-                                <h2 className="text-2xl font-bold text-brand-dark">{t('buy')}</h2>
+                                <h2 className="text-2xl font-bold text-brand-dark">Buy Gift Card</h2>
 
                                 <div className="space-y-4">
                                     <div className="grid grid-cols-3 gap-3">
@@ -56,7 +53,7 @@ export default function GiftCardsPage() {
                                 </div>
 
                                 <Button className="w-full h-14 bg-brand-dark hover:bg-brand-red text-white text-lg font-bold rounded-xl shadow-lg">
-                                    {t('buy')}
+                                    Buy Gift Card
                                 </Button>
                             </div>
                         </motion.div>
@@ -75,7 +72,7 @@ export default function GiftCardsPage() {
                                     <CreditCard className="h-8 w-8" />
                                 </div>
 
-                                <h2 className="text-2xl font-bold">{t('redeem')}</h2>
+                                <h2 className="text-2xl font-bold">Redeem Code</h2>
 
                                 <div className="space-y-4">
                                     <p className="text-white/80">
@@ -88,7 +85,7 @@ export default function GiftCardsPage() {
                                 </div>
 
                                 <Button className="w-full h-14 bg-white text-brand-dark hover:bg-gray-100 text-lg font-bold rounded-xl shadow-lg">
-                                    {t('redeem')}
+                                    Redeem Code
                                 </Button>
                             </div>
                         </motion.div>
@@ -101,17 +98,17 @@ export default function GiftCardsPage() {
                                 <span className="text-3xl font-bold">$</span>
                             </div>
                             <div>
-                                <h3 className="text-gray-500 font-medium uppercase tracking-wide">{t('balance')}</h3>
+                                <h3 className="text-gray-500 font-medium uppercase tracking-wide">Current Balance</h3>
                                 <p className="text-4xl font-serif font-bold text-brand-dark">$0.00</p>
                             </div>
                         </div>
                         <div className="flex gap-4">
                             <Button variant="outline" className="h-12 px-6 rounded-xl border-2">
-                                {t('history')}
+                                History
                             </Button>
                             <Button className="h-12 px-6 bg-brand-red hover:bg-brand-dark text-white rounded-xl">
                                 <Send className="h-4 w-4 mr-2" />
-                                {t('send')}
+                                Send to Friend
                             </Button>
                         </div>
                     </div>

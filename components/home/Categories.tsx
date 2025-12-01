@@ -1,7 +1,7 @@
 "use client"
 
 import { motion, AnimatePresence } from "framer-motion"
-import { Link } from "@/i18n/routing"
+import Link from "next/link"
 import { useState } from "react"
 
 const serviceCategories = [

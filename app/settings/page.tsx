@@ -1,6 +1,5 @@
 "use client"
 
-import { useTranslations } from "next-intl"
 import { motion } from "framer-motion"
 import { User, Bell, Lock, Globe, Moon, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -18,13 +17,12 @@ const MockSwitch = ({ checked, onCheckedChange }: { checked: boolean; onCheckedC
 )
 
 export default function SettingsPage() {
-    const t = useTranslations('Settings')
     const [notifications, setNotifications] = useState(true)
     const [darkMode, setDarkMode] = useState(false)
 
     const sections = [
         {
-            title: t('profile'),
+            title: "Profile",
             icon: User,
             items: [
                 { label: "Edit Profile", action: ">" },
@@ -32,7 +30,7 @@ export default function SettingsPage() {
             ]
         },
         {
-            title: t('notifications'),
+            title: "Notifications",
             icon: Bell,
             items: [
                 { label: "Push Notifications", type: "switch", value: notifications, onChange: setNotifications },
@@ -40,7 +38,7 @@ export default function SettingsPage() {
             ]
         },
         {
-            title: t('language'),
+            title: "Language & Region",
             icon: Globe,
             items: [
                 { label: "Language", value: "English (US)", action: ">" },
@@ -48,7 +46,7 @@ export default function SettingsPage() {
             ]
         },
         {
-            title: t('theme'),
+            title: "Appearance",
             icon: Moon,
             items: [
                 { label: "Dark Mode", type: "switch", value: darkMode, onChange: setDarkMode }
@@ -67,10 +65,10 @@ export default function SettingsPage() {
                     {/* Header */}
                     <div className="text-center md:text-left">
                         <h1 className="text-3xl md:text-4xl font-serif font-bold text-brand-dark mb-2">
-                            {t('title')}
+                            Settings
                         </h1>
                         <p className="text-gray-600">
-                            {t('subtitle')}
+                            Manage your account preferences and app settings
                         </p>
                     </div>
 
@@ -111,7 +109,7 @@ export default function SettingsPage() {
 
                     <div className="flex justify-end">
                         <Button className="bg-brand-dark hover:bg-brand-red text-white px-8 py-6 text-lg rounded-xl shadow-lg">
-                            {t('save')}
+                            Save Changes
                         </Button>
                     </div>
 

@@ -3,15 +3,14 @@
 import { Search, MapPin, ChevronDown, Crosshair, Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { useTranslations } from "next-intl"
-import { useState, useMemo, useEffect } from "react"
+import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useLocation } from "@/components/providers/LocationProvider"
 
-const serviceKeys = [
-    "haircut", "hairColor", "nails", "manicure", "pedicure",
-    "massage", "facial", "makeup", "waxing", "barber",
-    "spa", "brows", "tanning", "tattoo"
+const services = [
+    "Haircut", "Hair Coloring", "Nails", "Manicure", "Pedicure",
+    "Massage", "Facial", "Makeup", "Waxing", "Barber",
+    "Spa", "Brows & Lashes", "Tanning", "Tattoo & Piercing"
 ]
 
 const locations = [
@@ -24,9 +23,6 @@ const locations = [
 ]
 
 export function Hero() {
-    const t = useTranslations('HomePage')
-    const tHero = useTranslations('Hero')
-    const tServices = useTranslations('Services')
     const { location, loading: locationLoading, detectLocation } = useLocation()
 
     const [serviceSearch, setServiceSearch] = useState("")
@@ -41,10 +37,7 @@ export function Hero() {
         }
     }, [location])
 
-    // Get translated services
-    const allServices = useMemo(() => serviceKeys.map(key => tServices(key)), [tServices])
-
-    const filteredServices = allServices.filter(service =>
+    const filteredServices = services.filter(service =>
         service.toLowerCase().includes(serviceSearch.toLowerCase())
     )
 
@@ -60,7 +53,7 @@ export function Hero() {
                     animate={{ opacity: 1, y: 0 }}
                     className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold tracking-tight text-brand-dark max-w-4xl"
                 >
-                    {t('title')}
+                    Book local selfcare services
                 </motion.h1>
                 <motion.p
                     initial={{ opacity: 0, y: 20 }}
@@ -68,7 +61,7 @@ export function Hero() {
                     transition={{ delay: 0.1 }}
                     className="text-lg md:text-xl text-gray-600 max-w-[700px]"
                 >
-                    {t('subtitle')}
+                    Discover and book beauty & wellness professionals near you
                 </motion.p>
 
                 <motion.div
@@ -88,7 +81,7 @@ export function Hero() {
                                     setShowServices(true)
                                 }}
                                 onFocus={() => setShowServices(true)}
-                                placeholder={tHero('searchLabel')}
+                                placeholder="What are you looking for?"
                                 className="pl-12 pr-10 h-14 border-2 border-gray-200 focus:border-brand-pink rounded-xl text-base"
                             />
                             <ChevronDown className="absolute right-4 top-4 h-5 w-5 text-gray-400" />
@@ -103,7 +96,7 @@ export function Hero() {
                                     >
                                         <div className="p-2">
                                             <div className="text-xs font-semibold text-gray-500 uppercase px-3 py-2">
-                                                {tHero('popular')} ({filteredServices.length})
+                                                Popular searches ({filteredServices.length})
                                             </div>
                                             {filteredServices.map((service) => (
                                                 <button
@@ -134,13 +127,13 @@ export function Hero() {
                                     setShowLocations(true)
                                 }}
                                 onFocus={() => setShowLocations(true)}
-                                placeholder={tHero('locationLabel')}
+                                placeholder="Where?"
                                 className="pl-12 pr-10 h-14 border-2 border-gray-200 focus:border-brand-pink rounded-xl text-base"
                             />
                             <button
                                 onClick={() => detectLocation()}
                                 className="absolute right-4 top-4 text-brand-red hover:text-brand-dark transition-colors"
-                                title={tHero('detectLocation')}
+                                title="Detect my location"
                                 disabled={locationLoading}
                             >
                                 {locationLoading ? (
@@ -160,7 +153,7 @@ export function Hero() {
                                     >
                                         <div className="p-2">
                                             <div className="text-xs font-semibold text-gray-500 uppercase px-3 py-2">
-                                                {tHero('nearMe')}
+                                                Near me
                                             </div>
                                             <button
                                                 onClick={() => {
@@ -170,7 +163,7 @@ export function Hero() {
                                                 className="w-full text-left px-4 py-3 hover:bg-brand-pink/20 rounded-lg transition-colors flex items-center gap-2 text-brand-red"
                                             >
                                                 {locationLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Crosshair className="h-4 w-4" />}
-                                                <span className="font-medium">{tHero('detectLocation')}</span>
+                                                <span className="font-medium">Detect my location</span>
                                             </button>
                                             <div className="border-t border-gray-100 my-2"></div>
                                             {filteredLocations.map((location) => (
@@ -201,20 +194,20 @@ export function Hero() {
                             }}
                         >
                             <Search className="mr-2 h-5 w-5" />
-                            {t('searchButton')}
+                            Search
                         </Button>
                     </div>
 
                     {/* Quick Filters */}
                     <div className="mt-6 flex flex-wrap gap-2 justify-center">
-                        <span className="text-sm text-gray-500 font-medium">{tHero('popular')}:</span>
-                        {serviceKeys.slice(0, 5).map((key) => (
+                        <span className="text-sm text-gray-500 font-medium">Popular searches:</span>
+                        {services.slice(0, 5).map((service) => (
                             <button
-                                key={key}
-                                onClick={() => setServiceSearch(tServices(key))}
+                                key={service}
+                                onClick={() => setServiceSearch(service)}
                                 className="px-4 py-1.5 bg-brand-pink/20 hover:bg-brand-pink/40 text-brand-dark text-sm font-medium rounded-full transition-colors"
                             >
-                                {tServices(key)}
+                                {service}
                             </button>
                         ))}
                     </div>

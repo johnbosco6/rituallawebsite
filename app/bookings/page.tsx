@@ -1,13 +1,11 @@
 "use client"
 
-import { useTranslations } from "next-intl"
 import { motion } from "framer-motion"
 import { Calendar, Clock, MapPin, MoreVertical } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useState } from "react"
 
 export default function BookingsPage() {
-    const t = useTranslations('Bookings')
     const [activeTab, setActiveTab] = useState<'upcoming' | 'past'>('upcoming')
 
     return (
@@ -22,14 +20,14 @@ export default function BookingsPage() {
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
                             <h1 className="text-3xl md:text-4xl font-serif font-bold text-brand-dark mb-2">
-                                {t('title')}
+                                My Bookings
                             </h1>
                             <p className="text-gray-600">
-                                {t('subtitle')}
+                                Manage your upcoming and past appointments
                             </p>
                         </div>
                         <Button className="bg-brand-red hover:bg-brand-dark text-white rounded-xl shadow-lg">
-                            {t('bookNew')}
+                            Book New Appointment
                         </Button>
                     </div>
 
@@ -39,13 +37,13 @@ export default function BookingsPage() {
                             onClick={() => setActiveTab('upcoming')}
                             className={`px-6 py-2.5 rounded-lg font-medium transition-all ${activeTab === 'upcoming' ? 'bg-brand-dark text-white shadow-md' : 'text-gray-500 hover:bg-gray-50'}`}
                         >
-                            {t('upcoming')}
+                            Upcoming
                         </button>
                         <button
                             onClick={() => setActiveTab('past')}
                             className={`px-6 py-2.5 rounded-lg font-medium transition-all ${activeTab === 'past' ? 'bg-brand-dark text-white shadow-md' : 'text-gray-500 hover:bg-gray-50'}`}
                         >
-                            {t('past')}
+                            Past
                         </button>
                     </div>
 
@@ -56,10 +54,10 @@ export default function BookingsPage() {
                             <div className="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-6">
                                 <Calendar className="h-10 w-10 text-gray-300" />
                             </div>
-                            <h3 className="text-xl font-bold text-gray-900 mb-2">{t('noBookings')}</h3>
+                            <h3 className="text-xl font-bold text-gray-900 mb-2">No bookings found</h3>
                             <p className="text-gray-500 mb-8">You haven't made any bookings yet.</p>
                             <Button className="bg-brand-dark hover:bg-brand-red text-white px-8 rounded-xl">
-                                {t('bookNew')}
+                                Book New Appointment
                             </Button>
                         </div>
                     </div>

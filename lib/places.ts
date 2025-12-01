@@ -39,25 +39,20 @@ const MOCK_USA: Place[] = [
 ];
 
 export async function searchNearbyPlaces(lat: number, lng: number, apiKey?: string): Promise<Place[]> {
-    // If API key is provided, try to fetch real data
-    if (apiKey) {
-        try {
-            // Note: This requires a proxy or server-side call in production to avoid CORS and exposing keys
-            // For this demo, we assume a direct call is what the user asked for structure-wise
-            const radius = 5000; // 5km
-            const type = 'beauty_salon|hair_care|spa';
-            const url = `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&radius=${radius}&type=${type}&key=${apiKey}`;
+    // Use server-side API route to avoid CORS issues
+    try {
+        const radius = 5000; // 5km
+        const url = `/api/nearby-places?lat=${lat}&lng=${lng}&radius=${radius}`;
 
-            const response = await fetch(url);
-            const data = await response.json();
+        const response = await fetch(url);
+        const data = await response.json();
 
-            if (data.results && data.results.length > 0) {
-                return data.results as Place[];
-            }
-        } catch (error) {
-            console.error("Error fetching from Google Places API:", error);
-            // Fallback to mocks on error
+        if (data.results && data.results.length > 0) {
+            return data.results as Place[];
         }
+    } catch (error) {
+        console.error("Error fetching from API:", error);
+        // Fallback to mocks on error
     }
 
     // Smart Mock Fallback based on coordinates
@@ -73,3 +68,11 @@ export async function searchNearbyPlaces(lat: number, lng: number, apiKey?: stri
     // Default mix
     return [...MOCK_POLAND.slice(0, 2), ...MOCK_FRANCE.slice(0, 2), ...MOCK_USA.slice(0, 1)];
 }
+
+// Helper to get photo URL from Google Places
+export function getPhotoUrl(photoReference: string, maxWidth: number = 400): string {
+    const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY;
+    if (!apiKey || !photoReference) return '/placeholder-salon.jpg';
+    return `https://maps.googleapis.com/maps/api/place/photo?maxwidth=${maxWidth}&photoreference=${photoReference}&key=${apiKey}`;
+}
+

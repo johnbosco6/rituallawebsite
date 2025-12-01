@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
-import "../globals.css";
+import "./globals.css";
 import { LocationProvider } from "@/components/providers/LocationProvider";
 
 const playfair = Playfair_Display({
@@ -21,26 +19,20 @@ export const metadata: Metadata = {
   description: "Discover and book local beauty and wellness services with Ritualla.",
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
-  params
 }: Readonly<{
   children: React.ReactNode;
-  params: Promise<{ locale: string }>;
 }>) {
-  const { locale } = await params;
-  const messages = await getMessages();
-
   return (
-    <html lang={locale}>
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${playfair.variable} ${inter.variable} antialiased font-sans`}
+        suppressHydrationWarning
       >
-        <NextIntlClientProvider messages={messages}>
-          <LocationProvider>
-            {children}
-          </LocationProvider>
-        </NextIntlClientProvider>
+        <LocationProvider>
+          {children}
+        </LocationProvider>
       </body>
     </html>
   );

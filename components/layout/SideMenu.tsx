@@ -4,7 +4,6 @@ import * as React from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import {
     X,
-    Globe,
     LogIn,
     UserPlus,
     Briefcase,
@@ -21,8 +20,7 @@ import {
     Star
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Link, usePathname, useRouter } from "@/i18n/routing"
-import { useTranslations, useLocale } from "next-intl"
+import Link from "next/link"
 
 interface SideMenuProps {
     isOpen: boolean
@@ -30,31 +28,20 @@ interface SideMenuProps {
 }
 
 export function SideMenu({ isOpen, onClose }: SideMenuProps) {
-    const t = useTranslations('Navigation')
-    const locale = useLocale()
-    const router = useRouter()
-    const pathname = usePathname()
-    const [isLangOpen, setIsLangOpen] = React.useState(false)
-
-    const changeLanguage = (newLocale: string) => {
-        router.replace(pathname, { locale: newLocale })
-        setIsLangOpen(false)
-    }
-
     const menuSections = [
         {
             title: "Account",
             items: [
-                { icon: LogIn, label: t('login'), href: "/login" },
-                { icon: UserPlus, label: t('signup'), href: "/signup" },
+                { icon: LogIn, label: "Log in", href: "/login" },
+                { icon: UserPlus, label: "Sign up", href: "/signup" },
             ]
         },
         {
             title: "For Professionals",
             items: [
-                { icon: Store, label: t('listBusiness'), href: "/business" },
-                { icon: Briefcase, label: t('forBusiness'), href: "/business" },
-                { icon: Calendar, label: t('bookings'), href: "/bookings" },
+                { icon: Store, label: "List your business", href: "/business" },
+                { icon: Briefcase, label: "For Business", href: "/business" },
+                { icon: Calendar, label: "My Bookings", href: "/bookings" },
             ]
         },
         {
@@ -62,18 +49,18 @@ export function SideMenu({ isOpen, onClose }: SideMenuProps) {
             items: [
                 { icon: Heart, label: "My Favorites", href: "/favorites" },
                 { icon: Star, label: "Reviews", href: "/reviews" },
-                { icon: Gift, label: t('giftCards'), href: "/gift-cards" },
-                { icon: CreditCard, label: t('paymentMethods'), href: "/payment-methods" },
+                { icon: Gift, label: "Gift Cards", href: "/gift-cards" },
+                { icon: CreditCard, label: "Payment Methods", href: "/payment-methods" },
             ]
         },
         {
             title: "Support",
             items: [
-                { icon: Smartphone, label: t('downloadApp'), href: "/app" },
-                { icon: HelpCircle, label: t('help'), href: "/help" },
+                { icon: Smartphone, label: "Download App", href: "/app" },
+                { icon: HelpCircle, label: "Help Centre", href: "/help" },
                 { icon: MessageCircle, label: "Contact Us", href: "/contact" },
                 { icon: Bell, label: "Notifications", href: "/notifications" },
-                { icon: Settings, label: t('settings'), href: "/settings" },
+                { icon: Settings, label: "Settings", href: "/settings" },
             ]
         }
     ]
@@ -100,7 +87,7 @@ export function SideMenu({ isOpen, onClose }: SideMenuProps) {
                         className="fixed right-0 top-0 z-50 h-full w-full max-w-md bg-white shadow-2xl flex flex-col"
                     >
                         <div className="flex items-center justify-between p-6 border-b bg-gradient-to-r from-brand-dark to-brand-red">
-                            <span className="font-serif font-bold text-xl text-white">{t('menu')}</span>
+                            <span className="font-serif font-bold text-xl text-white">Menu</span>
                             <Button variant="ghost" size="icon" onClick={onClose} className="text-white hover:bg-white/20">
                                 <X className="h-5 w-5" />
                             </Button>
@@ -133,43 +120,6 @@ export function SideMenu({ isOpen, onClose }: SideMenuProps) {
                                     </nav>
                                 </div>
                             ))}
-                        </div>
-
-                        <div className="p-6 border-t bg-gray-50">
-                            <div className="relative">
-                                <Button
-                                    variant="outline"
-                                    className="w-full justify-start gap-3 border-2 hover:border-brand-pink hover:bg-brand-pink/10"
-                                    onClick={() => setIsLangOpen(!isLangOpen)}
-                                >
-                                    <Globe className="h-5 w-5 text-brand-red" />
-                                    <span className="font-medium">
-                                        {locale === 'en' ? 'English' : locale === 'pl' ? 'Polski' : 'Français'}
-                                    </span>
-                                </Button>
-                                {isLangOpen && (
-                                    <div className="absolute bottom-full left-0 w-full bg-white border-2 border-brand-pink rounded-lg shadow-xl mb-2 overflow-hidden">
-                                        <button
-                                            onClick={() => changeLanguage('en')}
-                                            className="w-full text-left px-4 py-3 hover:bg-brand-pink/20 transition-colors font-medium"
-                                        >
-                                            🇬🇧 English
-                                        </button>
-                                        <button
-                                            onClick={() => changeLanguage('pl')}
-                                            className="w-full text-left px-4 py-3 hover:bg-brand-pink/20 transition-colors font-medium"
-                                        >
-                                            🇵🇱 Polski
-                                        </button>
-                                        <button
-                                            onClick={() => changeLanguage('fr')}
-                                            className="w-full text-left px-4 py-3 hover:bg-brand-pink/20 transition-colors font-medium"
-                                        >
-                                            🇫🇷 Français
-                                        </button>
-                                    </div>
-                                )}
-                            </div>
                         </div>
                     </motion.div>
                 </>

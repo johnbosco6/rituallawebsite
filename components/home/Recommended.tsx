@@ -1,5 +1,4 @@
 "use client"
-
 import { Star, MapPin, Navigation, Loader2 } from "lucide-react"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -7,6 +6,7 @@ import { motion } from "framer-motion"
 import { useState, useEffect } from "react"
 import { searchNearbyPlaces, Place } from "@/lib/places"
 import { useLocation } from "@/components/providers/LocationProvider"
+import { BookingModal } from "@/components/booking/BookingModal"
 
 // Replace with your actual API key to test real data
 const GOOGLE_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY || "";
@@ -15,6 +15,8 @@ export function Recommended() {
     const { location, loading: locationLoading, detectLocation } = useLocation()
     const [places, setPlaces] = useState<Place[]>([])
     const [loadingPlaces, setLoadingPlaces] = useState(false)
+    const [isBookingModalOpen, setIsBookingModalOpen] = useState(false)
+    const [selectedSalon, setSelectedSalon] = useState<string>("")
 
     useEffect(() => {
         // Fetch places whenever location changes
@@ -51,10 +53,10 @@ export function Recommended() {
                     <div>
                         <h2 className="text-3xl font-bold text-brand-dark flex items-center gap-2">
                             Recommended Near You
-                            {location && <span className="text-xs font-normal px-2 py-1 bg-green-100 text-green-700 rounded-full">Live</span>}
+                            {location && <span className="text-xs font-normal px-2 py-1 bg-green-100 text-green-700 rounded-full">LIVE</span>}
                         </h2>
                         <p className="text-gray-600 mt-1">
-                            {isLoading ? "Locating best salons..." : location ? `Showing top rated venues in ${location.city || 'your area'}` : "Discover popular venues worldwide"}
+                            {isLoading ? "Locating..." : location ? `Showing venues in ${location.city || "your area"}` : "Discover top-rated beauty venues near you"}
                         </p>
                     </div>
 
@@ -69,7 +71,7 @@ export function Recommended() {
                             {locationLoading ? "Locating..." : "Update Location"}
                         </Button>
                         <Button variant="ghost" className="text-brand-dark hover:text-brand-red">
-                            View all →
+                            View All
                         </Button>
                     </div>
                 </div>
@@ -120,7 +122,7 @@ export function Recommended() {
                                             <h3 className="font-bold text-lg mb-1 text-brand-dark group-hover:text-brand-red transition-colors line-clamp-1">
                                                 {place.name}
                                             </h3>
-                                            <p className="text-sm text-gray-500 mb-4 capitalize">{place.type?.replace(/_/g, ' ') || 'Beauty Salon'}</p>
+                                            <p className="text-sm text-gray-500 mb-4 capitalize">{place.type?.replace(/_/g, ' ') || "Beauty Salon"}</p>
 
                                             <div className="mt-auto space-y-3">
                                                 <div className="flex items-center gap-2 text-sm">
@@ -134,6 +136,17 @@ export function Recommended() {
                                                     <MapPin className="h-4 w-4 shrink-0 mt-0.5 text-brand-pink" />
                                                     <span className="line-clamp-2 text-xs">{place.vicinity}</span>
                                                 </div>
+
+                                                {/* Book Now Button */}
+                                                <Button
+                                                    onClick={() => {
+                                                        setSelectedSalon(place.name)
+                                                        setIsBookingModalOpen(true)
+                                                    }}
+                                                    className="w-full mt-4 bg-gradient-to-r from-brand-dark to-brand-red hover:from-brand-red hover:to-brand-dark text-white rounded-xl"
+                                                >
+                                                    Book Now
+                                                </Button>
                                             </div>
                                         </div>
                                     </Card>
@@ -143,6 +156,13 @@ export function Recommended() {
                     </div>
                 )}
             </div>
+
+            {/* Booking Modal */}
+            <BookingModal
+                isOpen={isBookingModalOpen}
+                onClose={() => setIsBookingModalOpen(false)}
+                salonName={selectedSalon}
+            />
         </section>
     )
 }

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion"
 
 export function AppPromo() {
+
     return (
         <section className="py-20 bg-gradient-to-br from-brand-pink/20 to-white">
             <div className="container px-4 md:px-6">

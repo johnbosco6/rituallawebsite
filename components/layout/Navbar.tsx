@@ -1,16 +1,14 @@
 "use client"
 
 import * as React from "react"
-import { Link } from "@/i18n/routing"
+import Link from "next/link"
 import Image from "next/image"
 import { Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { SideMenu } from "@/components/layout/SideMenu"
-import { useTranslations } from "next-intl"
 
 export function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = React.useState(false)
-    const t = useTranslations('Navigation')
 
     return (
         <>
@@ -28,10 +26,10 @@ export function Navbar() {
                     </Link>
                     <div className="flex items-center gap-4">
                         <Button variant="ghost" size="sm" className="hidden md:flex text-white hover:text-brand-pink hover:bg-white/10">
-                            {t('forBusiness')}
+                            For Business
                         </Button>
                         <Button variant="ghost" size="sm" className="hidden md:flex text-white hover:text-brand-pink hover:bg-white/10">
-                            {t('downloadApp')}
+                            Download App
                         </Button>
                         <Button
                             variant="ghost"
@@ -47,7 +45,7 @@ export function Navbar() {
                             onClick={() => setIsMenuOpen(true)}
                         >
                             <Menu className="h-4 w-4" />
-                            {t('menu')}
+                            Menu
                         </Button>
                     </div>
                 </div>
